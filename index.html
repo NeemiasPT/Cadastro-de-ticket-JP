@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Qual a sua dúvida?</h1>
+    <form>
+
+
+        <fieldset>
+            <legend>Dados do ticket</legend>
+
+            <label>Título</label>
+            <h5>Digite o assunto principal do ticket</h5>
+            <input type="text" id="inTitulo" name="inTitulo" required autofocus><br>
+
+            <label>Descrição</label>
+            <h5>Descreva a sua dúvida</h5>
+            <textarea id="inDescricao" name="inDescricao" required></textarea><br>
+
+            <label>E-mail</label>
+            <h5>Digite o e-mail para contato</h5>
+            <input type="email" id="inEmail" name="inEmail" required><br>
+
+            <label>Categoria</label>
+            <select id="catTicket" name="catTicket" onchange="mostrarSuporte()">
+                <option value="">Selecionar</option>
+                <option value="Suporte">Suporte</option>
+                <option value="Financeiro">Financeiro</option>
+            </select>
+        </fieldset>
+        <fieldset id="fieldsetSuporte" hidden>
+            <legend>Dados do Suporte</legend>
+
+            <label>Categoria Técnica</label>
+            <input type="text" name="inCategoria">
+
+            <label>Técnico Responsável</label>
+            <select id="tecResponsa" name="tecResponsa">
+                <option value="">Selecionar</option>
+                <option value="Gordinho">Gordinho</option>
+                <option value="Magricela">Magricela</option>
+            </select>
+
+        </fieldset>
+    <div class="botao">
+        <input type="submit" value="Criar">
+    </div>
+       
+    
+    </form>
+    <script>
+        function mostrarSuporte(){
+            var categoria = document.getElementById("catTicket").value;
+            var fieldSuporte = document.getElementById("fieldsetSuporte");
+
+            if (categoria === "Suporte"){
+                fieldSuporte.hidden = false;
+            } 
+            
+        }
+    </script>
+</body>
